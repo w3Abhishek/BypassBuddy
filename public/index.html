@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BypassBuddy_v2.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            black: '#050505',
+                            dark: '#0a0a0a',
+                            gray: '#1a1a1a',
+                            primary: '#00ff9d', // Neon Green
+                            secondary: '#00b8ff', // Cyan
+                            accent: '#ff0055', // Pink/Red
+                        }
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #1a1a1a 1px, transparent 1px), linear-gradient(to bottom, #1a1a1a 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        .cyber-border {
+            position: relative;
+            background: #0a0a0a;
+            border: 1px solid #333;
+        }
+
+        .cyber-border::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            width: 10px;
+            height: 10px;
+            border-top: 2px solid #00ff9d;
+            border-left: 2px solid #00ff9d;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .cyber-border::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 10px;
+            height: 10px;
+            border-bottom: 2px solid #00ff9d;
+            border-right: 2px solid #00ff9d;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .cyber-border:hover::before,
+        .cyber-border:hover::after {
+            width: 100%;
+            height: 100%;
+        }
+
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 10;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 255, 157, 0.04) 50%, rgba(0, 0, 0, 0) 100%);
+            opacity: 0.1;
+            position: absolute;
+            bottom: 100%;
+            animation: scanline 10s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scanline {
+            0% {
+                bottom: 100%;
+            }
+
+            100% {
+                bottom: -100%;
+            }
+        }
+
+        .glitch-text:hover {
+            animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: #00ff9d;
+        }
+
+        @keyframes glitch {
+            0% {
+                transform: translate(0)
+            }
+
+            20% {
+                transform: translate(-2px, 2px)
+            }
+
+            40% {
+                transform: translate(-2px, -2px)
+            }
+
+            60% {
+                transform: translate(2px, 2px)
+            }
+
+            80% {
+                transform: translate(2px, -2px)
+            }
+
+            100% {
+                transform: translate(0)
+            }
+        }
+    </style>
+</head>
+
+<body class="text-gray-300 flex flex-col items-center justify-center min-h-screen p-4 overflow-hidden">
+    <div class="scanline"></div>
+
+    <div class="max-w-3xl w-full relative z-20">
+        <!-- Header -->
+        <div class="mb-12 flex items-end justify-between border-b border-gray-800 pb-4">
+            <div>
+                <h1
+                    class="text-6xl font-bold font-sans text-white tracking-tighter uppercase glitch-text cursor-default">
+                    Bypass<span class="text-cyber-primary">Buddy</span>
+                </h1>
+                <p class="font-mono text-cyber-primary text-sm mt-2 flex items-center gap-2">
+                    <span class="w-2 h-2 bg-cyber-primary animate-pulse"></span>
+                    SYSTEM_READY // V2.0.0
+                </p>
+            </div>
+            <div class="text-right hidden sm:block">
+                <div class="font-mono text-xs text-gray-500">SECURE_CONNECTION</div>
+                <div class="font-mono text-xs text-cyber-secondary">ENCRYPTED</div>
+            </div>
+        </div>
+
+        <!-- Main Interface -->
+        <div class="cyber-border p-1">
+            <div class="bg-cyber-dark p-8 relative overflow-hidden">
+                <!-- Decorative elements -->
+                <div class="absolute top-0 right-0 p-4 opacity-20 font-mono text-[10px] text-right pointer-events-none">
+                    0x45 0x12 0x99<br>
+                    0x00 0xFF 0xAB<br>
+                    TARGET_LOCKED
+                </div>
+
+                <div class="space-y-8">
+                    <div class="space-y-2">
+                        <label for="url"
+                            class="font-mono text-xs text-cyber-primary uppercase tracking-widest">Target_URL_Input</label>
+                        <div class="relative group">
+                            <input type="url" id="url" placeholder="Paste encrypted link here..."
+                                class="w-full bg-cyber-black border border-gray-800 text-white font-mono px-6 py-4 focus:outline-none focus:border-cyber-primary focus:ring-1 focus:ring-cyber-primary transition-all placeholder-gray-700">
+                            <div
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-700 group-focus-within:text-cyber-primary transition-colors">
+                                [INPUT]
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="bypassBtn" onclick="bypassUrl()"
+                        class="w-full bg-white text-black font-mono font-bold uppercase py-4 hover:bg-cyber-primary transition-colors duration-200 flex items-center justify-center gap-2 group">
+                        <span>Initiate_Bypass_Sequence</span>
+                        <span class="group-hover:translate-x-1 transition-transform">-></span>
+                    </button>
+
+                    <!-- Result Area -->
+                    <div id="resultArea" class="hidden border border-cyber-primary/30 bg-cyber-primary/5 p-6 relative">
+                        <div class="absolute -top-3 left-4 bg-cyber-dark px-2 font-mono text-xs text-cyber-primary">
+                            RESULT_OBTAINED</div>
+                        <div class="flex items-center gap-4">
+                            <div class="flex-1 font-mono text-sm text-white break-all" id="resultLink"></div>
+                            <button onclick="copyResult()"
+                                class="text-gray-500 hover:text-white transition-colors font-mono text-xs uppercase border border-gray-800 px-3 py-1 hover:border-white">
+                                [COPY]
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Error Area -->
+                    <div id="errorArea" class="hidden border border-cyber-accent/30 bg-cyber-accent/5 p-6 relative">
+                        <div class="absolute -top-3 left-4 bg-cyber-dark px-2 font-mono text-xs text-cyber-accent">
+                            SYSTEM_ERROR</div>
+                        <p id="errorMessage" class="font-mono text-sm text-cyber-accent"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div
+            class="mt-12 flex justify-between items-center font-mono text-xs text-gray-600 border-t border-gray-800 pt-4">
+            <div>
+                SUPPORTED_PROTOCOLS: [OUO.IO, OUO.PRESS, SUB2GET.COM, ADFOC.US, BOOST.INK]
+            </div>
+            <div class="flex gap-6">
+                <a href="/docs" class="hover:text-cyber-primary transition-colors">API_DOCS</a>
+                <a href="#" class="hover:text-cyber-primary transition-colors">SOURCE_CODE</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function bypassUrl() {
+            const urlInput = document.getElementById('url');
+            const btn = document.getElementById('bypassBtn');
+            const resultArea = document.getElementById('resultArea');
+            const errorArea = document.getElementById('errorArea');
+            const resultLink = document.getElementById('resultLink');
+            const errorMessage = document.getElementById('errorMessage');
+
+            const url = urlInput.value.trim();
+            if (!url) return;
+
+            // Reset UI
+            resultArea.classList.add('hidden');
+            errorArea.classList.add('hidden');
+            btn.disabled = true;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `<span class="animate-pulse">PROCESSING...</span>`;
+
+            try {
+                const response = await fetch(`/bypass?url=${encodeURIComponent(url)}`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultLink.textContent = data.resolved;
+                    resultArea.classList.remove('hidden');
+                } else {
+                    throw new Error(data.detail || data.error || 'Unknown error occurred');
+                }
+            } catch (error) {
+                errorMessage.textContent = `ERROR: ${error.message}`;
+                errorArea.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        }
+
+        function copyResult() {
+            const url = document.getElementById('resultLink').textContent;
+            navigator.clipboard.writeText(url);
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = "[COPIED]";
+            setTimeout(() => btn.textContent = originalText, 2000);
+        }
+    </script>
+</body>
+
+</html>
