@@ -1,5 +1,7 @@
-flask
 requests
 curl-cffi
 beautifulsoup4
 lxml
+fastapi
+uvicorn
+pydantic
